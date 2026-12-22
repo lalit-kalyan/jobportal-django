@@ -1,0 +1,198 @@
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block extraCss %}
+<link rel="stylesheet" href="{% static 'css/freelancer_profile.css' %}">
+{% endblock %}
+
+{% block title %}{{ freelancer.display_name }} - Freelancer Profile | JOB-Port{% endblock %}
+
+{% block content %}
+<section class="fp-wrapper">
+    <div class="fp-container">
+        <!-- Hero Banner -->
+        <div class="fp-hero">
+            <div class="fp-hero-main">
+                {% if profile.profile_picture %}
+                    <img src="{{ profile.profile_picture.url }}" alt="{{ freelancer.display_name }}" class="fp-avatar">
+                {% else %}
+                    <div class="fp-avatar-fallback">
+                        {{ freelancer.display_name|slice:":1"|upper }}
+                    </div>
+                {% endif %}
+
+                <div class="fp-identity">
+                    <div class="fp-name-row">
+                        <h1 class="fp-name">{{ freelancer.display_name }}</h1>
+                        {% if profile.is_verified %}
+                            <span class="fp-verified">
+                                <i class="bx bxs-badge-check"></i> Verified
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <p class="fp-headline">
+                        {{ freelancer.headline|default:"Freelancer on JOB-Port" }}
+                    </p>
+
+                    <div class="fp-hero-meta">
+                        <span class="fp-status fp-status-{{ freelancer.availability }}">
+                            <i class="bx bx-circle"></i> {{ freelancer.get_availability_display }}
+                        </span>
+                        {% if profile.location %}
+                            <span><i class="bx bx-map"></i> {{ profile.location }}</span>
+                        {% endif %}
+                        <span><i class="bx bxs-star"></i> {{ freelancer.rating }}/5</span>
+                        <span><i class="bx bx-check-circle"></i> {{ freelancer.completed_projects }} Project{{ freelancer.completed_projects|pluralize }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fp-hero-actions">
+                {% if freelancer.hourly_rate %}
+                    <div class="fp-rate-box">
+                        <div class="fp-rate-value">${{ freelancer.hourly_rate }}</div>
+                        <div class="fp-rate-label">Per Hour</div>
+                    </div>
+                {% endif %}
+
+                <div class="fp-btn-row">
+                    {% if is_owner %}
+                        <a href="{% url 'freelancer_profile_edit' %}" class="fp-btn fp-btn-white">
+                            <i class="bx bx-edit-alt"></i> Edit Freelancer Profile
+                        </a>
+                        <a href="{% url 'profile_detail' profile.user.id %}" class="fp-btn fp-btn-outline-light">
+                            <i class="bx bx-user"></i> User Profile
+                        </a>
+                    {% else %}
+                        <a href="mailto:{{ profile.user.email }}" class="fp-btn fp-btn-white">
+                            <i class="bx bx-envelope"></i> Contact
+                        </a>
+                        {% if profile.portfolio_link %}
+                            <a href="{{ profile.portfolio_link }}" target="_blank" rel="noopener noreferrer" class="fp-btn fp-btn-outline-light">
+                                <i class="bx bx-link-external"></i> Portfolio
+                            </a>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Main 2-Column Content -->
+        <div class="fp-grid">
+            <div class="fp-main">
+                <!-- About -->
+                <div class="fp-card">
+                    <h2 class="fp-card-title"><i class="bx bx-user-circle"></i> About Me</h2>
+                    {% if profile.bio %}
+                        <p class="fp-text">{{ profile.bio }}</p>
+                    {% else %}
+                        <p class="fp-muted">No bio added yet.</p>
+                    {% endif %}
+                </div>
+
+                <!-- Skills -->
+                <div class="fp-card">
+                    <h2 class="fp-card-title"><i class="bx bx-code-alt"></i> Skills & Expertise</h2>
+                    {% if skills %}
+                        <div class="fp-skills">
+                            {% for skill in skills %}
+                                <span class="fp-skill-tag">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="fp-muted">No skills listed yet.</p>
+                    {% endif %}
+                </div>
+
+                <!-- Education & Certifications -->
+                <div class="fp-card">
+                    <h2 class="fp-card-title"><i class="bx bx-book-open"></i> Education & Certifications</h2>
+                    <div class="fp-info-list">
+                        <div class="fp-info-row">
+                            <span class="fp-info-label">Education</span>
+                            <span class="fp-info-value">{{ freelancer.education|default:"Not specified" }}</span>
+                        </div>
+                        <div class="fp-info-row">
+                            <span class="fp-info-label">Experience</span>
+                            <span class="fp-info-value">{{ profile.experience_years|default:"0" }} Year{{ profile.experience_years|default:0|pluralize }}</span>
+                        </div>
+                    </div>
+                    {% if freelancer.certifications %}
+                        <div style="margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid #f2f5f4;">
+                            <p class="fp-info-label" style="margin-bottom: 0.45rem;">Certifications</p>
+                            <p class="fp-text">{{ freelancer.certifications }}</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="fp-sidebar">
+                <div class="fp-card">
+                    <h2 class="fp-card-title"><i class="bx bx-bar-chart-alt-2"></i> Overview</h2>
+                    <div class="fp-info-list">
+                        <div class="fp-info-row">
+                            <span class="fp-info-label">Availability</span>
+                            <span class="fp-info-value">{{ freelancer.get_availability_display }}</span>
+                        </div>
+                        <div class="fp-info-row">
+                            <span class="fp-info-label">Hourly Rate</span>
+                            <span class="fp-info-value">
+                                {% if freelancer.hourly_rate %}${{ freelancer.hourly_rate }}/hr{% else %}Negotiable{% endif %}
+                            </span>
+                        </div>
+                        <div class="fp-info-row">
+                            <span class="fp-info-label">Completed Projects</span>
+                            <span class="fp-info-value">{{ freelancer.completed_projects }}</span>
+                        </div>
+                        <div class="fp-info-row">
+                            <span class="fp-info-label">Response Time</span>
+                            <span class="fp-info-value">{{ freelancer.response_time|default:"Not specified" }}</span>
+                        </div>
+                        <div class="fp-info-row">
+                            <span class="fp-info-label">Location</span>
+                            <span class="fp-info-value">{{ profile.location|default:"Remote" }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                {% if languages %}
+                <div class="fp-card">
+                    <h2 class="fp-card-title"><i class="bx bx-conversation"></i> Languages</h2>
+                    <div class="fp-skills">
+                        {% for lang in languages %}
+                            <span class="fp-skill-tag">{{ lang }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="fp-card">
+                    <h2 class="fp-card-title"><i class="bx bx-link"></i> Links</h2>
+                    <div class="fp-social-links">
+                        {% if profile.portfolio_link %}
+                            <a href="{{ profile.portfolio_link }}" target="_blank" rel="noopener noreferrer" class="fp-link-item">
+                                <i class="bx bx-globe"></i> Portfolio Website
+                            </a>
+                        {% endif %}
+                        {% if freelancer.github_url %}
+                            <a href="{{ freelancer.github_url }}" target="_blank" rel="noopener noreferrer" class="fp-link-item">
+                                <i class="bx bxl-github"></i> GitHub
+                            </a>
+                        {% endif %}
+                        {% if freelancer.linkedin_url %}
+                            <a href="{{ freelancer.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="fp-link-item">
+                                <i class="bx bxl-linkedin-square"></i> LinkedIn
+                            </a>
+                        {% endif %}
+                        {% if not profile.portfolio_link and not freelancer.github_url and not freelancer.linkedin_url %}
+                            <p class="fp-muted">No external links added yet.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,145 @@
+{% extends "home/base.html" %}
+{% load static %}
+
+{% block title %}Contact Us - JobBoard{% endblock %}
+
+{% block content %}
+<!-- Inline CSS for Contact Page Styling -->
+<style>
+    .contact-hero {
+        background: linear-gradient(135deg,  var(--primary), var(--primary));
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+        margin-top:6rem;
+    }
+    .contact-hero h1 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+    }
+    .contact-hero p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+    }
+    .contact-section {
+        padding: 60px 0;
+        background-color: #f8f9fa;
+    }
+    .contact-form {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    .form-label {
+        font-weight: bold;
+        color: #333;
+    }
+    .btn-submit {
+        background: var(--primary);
+        border: none;
+        padding: 12px 30px;
+        font-size: 1.1rem;
+        border-radius: 5px;
+        transition: background 0.3s;
+        color: white;
+    }
+    .btn-submit:hover {
+        background: #0056b3;
+    }
+    .contact-info {
+        text-align: center;
+        margin-top: 40px;
+    }
+    .contact-info i {
+        font-size: 2rem;
+        color: #007bff;
+        margin-bottom: 10px;
+    }
+    .alert {
+        border-radius: 5px;
+    }
+</style>
+
+<!-- Hero Section -->
+<section class="contact-hero">
+    <div class="container">
+        <h1>Get In Touch</h1>
+        <p>Have questions about our job board? We'd love to hear from you!</p>
+    </div>
+</section>
+
+<!-- Contact Form Section -->
+<section class="contact-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Messages (Success/Error) -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <!-- Contact Form -->
+                <form method="post" class="contact-form">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.name.id_for_label }}" class="form-label">{{ form.name.label }}</label>
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                            <div class="text-danger">{{ form.name.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.email.id_for_label }}" class="form-label">{{ form.email.label }}</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                            <div class="text-danger">{{ form.email.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.subject.id_for_label }}" class="form-label">{{ form.subject.label }}</label>
+                        {{ form.subject }}
+                        {% if form.subject.errors %}
+                            <div class="text-danger">{{ form.subject.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.message.id_for_label }}" class="form-label">{{ form.message.label }}</label>
+                        {{ form.message }}
+                        {% if form.message.errors %}
+                            <div class="text-danger">{{ form.message.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <button type="submit" class="btn btn-submit w-100">Send Message</button>
+                </form>
+
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <h4>Or Reach Us Directly</h4>
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <i class="fas fa-envelope"></i>
+                            <p>hello@jobboard.com</p>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="fas fa-phone"></i>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>123 Job Street, Career City</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

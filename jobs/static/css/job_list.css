@@ -1,0 +1,396 @@
+/* css/job_list.css */
+
+/* Main container */
+.list_container {
+    display: flex;
+    min-height: 100vh; /* Full viewport height for scrollable center */
+    gap: 20px;
+    padding: 20px;
+    margin-top: 6rem;
+}
+
+/* Left filter section */
+.left_filter {
+    flex: 1;
+    background-color: #f5f5f5;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.left_filter h2 {
+    margin-top: 0;
+    color: #333;
+    font-size: 1.5rem;
+}
+
+.filter {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.filter label {
+    font-weight: bold;
+    color: #555;
+}
+
+.filter input,
+.filter select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.filter button {
+    padding: 10px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.filter button:hover {
+    background-color: var(--teal-green);
+}
+
+/* Center jobs section */
+.center_jobs {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: var(--primary);
+    padding: 1rem;
+}
+
+/* Search bar */
+.search-container {
+    display: flex;
+    gap: 10px;
+}
+
+.job_search_bar {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.search-button {
+    padding: 12px 20px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    border: 1px solid white;
+}
+
+.search-button:hover {
+    background-color: var(--teal-green);
+}
+
+/* Job listings */
+.job-listings {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    padding-right: 10px; /* For scrollbar space */
+}
+
+.job-listings::-webkit-scrollbar {
+    width: 6px;
+}
+
+.job-listings::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.job-listings::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.job-listings::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Job cards */
+.job-card {
+    background: rgb(255, 255, 255);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 35vh;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.card-info{
+    
+    display: flex;
+    width: 100%;
+    padding: 5px;
+    margin: 5px;
+}
+.info-left{
+    flex: 1;
+}
+.info-right{
+    flex: 1;
+}
+
+.job-card h2 {
+    margin: 0;
+    color: #333;
+    font-size: 18px;
+}
+.list-disc{
+    display: -webkit-box; 
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.job-card p {
+    margin: 0;
+    color: #666;
+    display: -webkit-box;
+}
+
+.job-card a {
+    align-self: flex-start;
+    padding: 8px 16px;
+    background-color: var(--orange);
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.job-card a:hover {
+    background-color: var(--teal-green);
+}
+
+/* Job initial circle */
+.job-initial {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 70px;
+    height: 70px;
+    background-color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 24px;
+    z-index: 1;
+}
+
+/* Right ads section */
+.right_adds {
+    flex: 1;
+    background-color: #e9ecef;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.right_adds h2 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.right_adds p {
+    color: #666;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .list_container {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .left_filter,
+    .center_jobs,
+    .right_adds {
+        flex: none;
+    }
+    
+    .job-listings {
+        display: block; /* Stack cards on mobile */
+    }
+    
+    .job-card {
+        margin-bottom: 20px;
+    }
+}
+
+/* JOB TYPE  LIST  SELECT FORM  */
+/* Styling for Job Type Multiple Select Dropdown */
+.checkbox-group {
+    margin: 15px 0;
+    padding: 10px;
+    background-color: #f8f9fa; /* Light gray background for container */
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+label[for="job_type"] {
+    display: block;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+select[name="job_type"] {
+    width: 220px; /* Slightly wider than inline style */
+    height: 140px; /* Slightly taller for better visibility */
+    padding: 8px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    background-color: white;
+    font-size: 14px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    appearance: none; /* Remove default browser styling */
+}
+
+/* Hover and focus effects for select */
+select[name="job_type"]:hover {
+    border-color: #007bff; /* Blue hover border */
+}
+
+select[name="job_type"]:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25); /* Focus ring */
+}
+
+/* Option styling (limited, but improves readability) */
+select[name="job_type"] option {
+    padding: 4px 8px;
+    background-color: white;
+    color: #333;
+    font-size: 14px;
+}
+
+/* Selected option in multiple select (pseudo, browser-dependent) */
+select[name="job_type"] option:checked {
+    background-color: #007bff;
+    color: white;
+}
+
+/* Small text styling */
+.checkbox-group small {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: #666;
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Responsive: On smaller screens */
+@media (max-width: 600px) {
+    select[name="job_type"] {
+        width: 100%;
+        max-width: 220px;
+    }
+}
+
+/* FILTER RESET BUTTON */
+.reset-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    margin: 8px 0 0 10px; /* Space from submit button */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Purple-blue gradient for modern look */
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-radius: 50px; /* Pill-shaped for elegance */
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4), 0 2px 4px rgba(0, 0, 0, 0.1); /* Multi-layer shadow for depth */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth easing like Flutter */
+    position: relative;
+    overflow: hidden; /* For ripple effect */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+    align-self: center;
+    width: 100%;
+}
+
+.reset-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.reset-btn:hover::before {
+    width: 300px;
+    height: 300px; /* Ripple effect on hover */
+}
+
+.reset-btn:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%); /* Reverse gradient on hover */
+    transform: translateY(-2px); /* Lift up */
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5), 0 4px 8px rgba(0, 0, 0, 0.2); /* Enhanced shadow */
+    color: white;
+}
+
+.reset-btn:active {
+    transform: translateY(0); /* Press down */
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3), 0 1px 2px rgba(0, 0, 0, 0.1); /* Reduced shadow on click */
+}
+
+.reset-btn:focus {
+    outline: none;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4), 0 0 0 3px rgba(102, 126, 234, 0.3); /* Focus ring for accessibility */
+}
+
+/* Responsive: Smaller on mobile */
+@media (max-width: 600px) {
+    .reset-btn {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+        text-align: center;
+    }
+}

@@ -1,0 +1,370 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link href='https://cdn.boxicons.com/3.0.3/fonts/basic/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+    {% block extraCss %}{% endblock  %}
+    <title>
+        {% block title %} JOB-Port {% endblock %}
+    </title>
+</head>
+
+<body>
+    <!-- Header  Section-->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h2>JOB-Port</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="{% url 'home' %}" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'job_list' %}" class="nav-link">Browse Jobs</a>
+                </li>
+
+                
+                {% if user.is_authenticated %}
+
+                    
+                    {% if user.profile %}
+                        <li class="nav-item">
+                            <a href="{% url 'profile_detail' user.id %}" class="nav-link"> Profile</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                    <a href="{% url 'complete_profile' %}" class="nav-link"> Create Profile</a>
+                </li>
+                    {% endif %}
+                        
+                    
+                {% endif %}
+                    
+                
+                <li class="nav-item">
+                    <a href="{% url 'contact'%}" class="nav-link">Contact</a>
+                </li>
+            </ul>
+
+
+            {% if user.is_authenticated %}
+            
+            {% if user.profile.role == 'employer' %}
+            <a class="join-btn" href="{% url 'job_create' %}">
+                CREATE JOB
+            </a>
+                
+            {% endif %}
+                
+            
+
+            <a class="join-btn" href="{% url 'logout'  %}">
+                LOGOUT
+            </a>
+            {% else %}
+            <div>
+                <a class="join-btn" href="{% url 'register'  %}">
+                    Register
+                </a>
+                <a class="join-btn" href="{% url 'login'  %}">
+                    LOGIN
+                </a>
+            </div>
+            {% endif %}
+
+            <div class="hamburger">
+
+                <i id="bar" class="bx bx-menu"></i>
+
+            </div>
+        </div>
+    </nav>
+    <!-- Preview content: Add some dummy content to see the navbar in action -->
+
+
+
+    {% block content %}
+    <!-- Hero  Section-->
+    <section class="hero">
+        <div class="hero-box">
+            <div class="h-left">
+                <h2>Find the perfect freelance services for your business</h2>
+                <p>Work with talented people at the most affordable price to get the most out of your time and cost
+                </p>
+                <form class="search" method="GET" action="{% url 'job_list' %}">
+                    <input type="text" name="title" placeholder="Search for jobs here...">
+                    <button type="submit" class="search-button" >Search...</button>
+                </form>
+            </div>
+            <div class="h-right">
+                <img src="{% static 'images/hero1.png' %}" alt="">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features  Section-->
+
+    <section class="features">
+        <div class="features-container">
+            <h2 class="features-title">Need something done?</h2>
+            <p class="features-subtitle">Most viewed and all-time top-selling services</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class='bx bx-briefcase'></i>
+                    <h3>Post a job</h3>
+                    <p>It's free and easy to post a job. Simply fill in a title, description.</p>
+                </div>
+                <div class="feature-card">
+                    <i class='bx bx-laptop'></i>
+                    <h3>Choose freelancers</h3>
+                    <p>It's free and easy to post a job. Simply fill in a title, description.</p>
+                </div>
+                <div class="feature-card">
+                    <i class='bx bx-credit-card-alt'></i>
+                    <h3>Pay safely</h3>
+                    <p>It's free and easy to post a job. Simply fill in a title, description.</p>
+                </div>
+                <div class="feature-card">
+                    <i class='bx bx-headphone'></i>
+                    <h3>We're here to help</h3>
+                    <p>It's free and easy to post a job. Simply fill in a title, description.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+    <!-- Job Listing  Section-->
+
+    <section class="jobs-demand">
+        <div class="jobs-container">
+            <h2 class="jobs-title">Jobs in demand</h2>
+            <p class="jobs-subtitle">Most viewed and all-time top-selling services</p>
+
+            <!-- Filters -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="recent">Recent Jobs</button>
+                {% for value, label in job_choices %}
+                <button class="filter-btn" data-filter="{{ value }}">{{ label }}</button>
+                {% endfor %}
+            </div>
+
+            <!-- Job Grid -->
+            <div class="jobs-grid">
+                {% for job in jobs %}
+                <a href="{% url 'job_detail' job.id %}" class="job-card" data-category="{{ job.job_type }}">
+                    <div class="job-header">
+                        <span class="job-icon">
+                            {% if job.job_type == 'remote' %}
+                            <i class="bx bx-globe"></i>
+                            {% elif job.job_type == 'freelance' %}
+                            <i class="bx bx-laptop"></i>
+                            {% elif job.job_type == 'internship' %}
+                            <i class="bx bx-graduation"></i>
+                            {% elif job.job_type == 'part_time' %}
+                            <i class="bx bx-time-five"></i>
+                            {% elif job.job_type == 'contract' %}
+                            <i class="bx bx-file"></i>
+                            {% elif job.job_type == 'temporary' %}
+                            <i class="bx bx-calendar"></i>
+                            {% else %}
+                            <i class="bx bx-briefcase"></i>
+                            {% endif %}
+                        </span>
+                        <span class="job-type badge-{{ job.job_type }}">{{ job.get_job_type_display }}</span>
+                    </div>
+                    <div class="job-body">
+                        <h3 class="job-title">{{ job.title }}</h3>
+                        <div class="job-meta">
+                            <span class="job-meta-item">
+                                <i class="bx bx-buildings"></i> {{ job.company.name }}
+                            </span>
+                            <span class="job-meta-item">
+                                <i class="bx bx-map"></i> {{ job.location }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="job-footer">
+                        <div class="job-salary-wrap">
+                            <span class="job-salary-label">Salary</span>
+                            <p class="job-salary">{% if job.salary %}{{ job.salary }}{% else %}Not disclosed{% endif %}</p>
+                        </div>
+                        <span class="job-cta">
+                            View <i class="bx bx-right-arrow-alt"></i>
+                        </span>
+                    </div>
+                </a>
+                {% empty %}
+                <p class="no-jobs-message">No jobs available at the moment.</p>
+                {% endfor %}
+                <p class="no-jobs-message" id="no-jobs-filtered" style="display: none;">No jobs found for this category.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand  Section-->
+
+    <section class="trusted">
+        <div class="trusted-container">
+            <h2 class="trusted-title">Trusted by the world's best</h2>
+            <p class="trusted-subtitle">Most viewed and all-time top-selling services</p>
+            <div class="logos-grid">
+                <div class="logo-item">
+                    <img src="{% static 'images/t1.png' %}" alt="Amazon Logo" class="logo-img">
+                    <span class="logo-name">amazon</span>
+                </div>
+                <div class="logo-item">
+                    <img src="{% static 'images/t2.png' %}" alt="AMD Logo" class="logo-img">
+                    <span class="logo-name">AMD</span>
+                </div>
+                <div class="logo-item">
+                    <img src="{% static 'images/t3.png' %}" alt="Cisco Logo" class="logo-img">
+                    <span class="logo-name">cisco</span>
+                </div>
+                <div class="logo-item">
+                    <img src="{% static 'images/t4.png' %}" alt="Dropbox Logo" class="logo-img">
+                    <span class="logo-name">dropbox</span>
+                </div>
+                <div class="logo-item">
+                    <img src="{% static 'images/t5.png' %}" alt="Logitech Logo" class="logo-img">
+                    <span class="logo-name">logitech</span>
+                </div>
+                <div class="logo-item">
+                    <img src="{% static 'images/t6.png' %}" alt="Spotify Logo" class="logo-img">
+                    <span class="logo-name">spotify</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="freelancers">
+        <div class="freelancers-container">
+            <!-- Heading & Search Freelancers button -->
+            <div class="freelancers-header">
+                <div class="freelancers-header-text">
+                    <h2 class="freelancers-title">Highest Rated Freelancers</h2>
+                    <p class="freelancers-subtitle">Most viewed and all-time top-selling services</p>
+                </div>
+                <a href="{% url 'freelancer_list' %}" class="search-freelancers-btn">
+                    <i class="bx bx-search"></i> Search Freelancers
+                </a>
+            </div>
+
+            <!-- Freelancers Grid -->
+            <div class="freelancers-grid">
+                {% for freelancer in top_freelancers %}
+                <div class="freelancer-card">
+                    <div class="card-image">
+                        {% if freelancer.profile.profile_picture %}
+                            <img src="{{ freelancer.profile.profile_picture.url }}"
+                                alt="{{ freelancer.display_name }}" class="profile-img">
+                        {% else %}
+                            <div class="profile-img profile-avatar-fallback">
+                                {{ freelancer.display_name|slice:":1"|upper }}
+                            </div>
+                        {% endif %}
+                        <span class="freelancer-rating">
+                            <i class="bx bxs-star"></i> {{ freelancer.rating }}
+                        </span>
+                    </div>
+                    <h3 class="freelancer-name">{{ freelancer.display_name }}</h3>
+                    {% if freelancer.headline %}
+                        <p class="freelancer-headline">{{ freelancer.headline }}</p>
+                    {% endif %}
+                    <div class="skills-tags">
+                        {% for skill in freelancer.get_skills_list|slice:":3" %}
+                            <span class="skill-tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                    <a href="{% url 'freelancer_detail' freelancer.pk %}" class="view-profile-btn">View Profile</a>
+                </div>
+                {% empty %}
+                <p class="no-jobs-message">No freelancers available at the moment.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <!-- Team  Section-->
+    {% endblock %}
+
+    <!-- Footer  Section-->
+    {% block footer%}
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-logo">
+                    <h2 class="logo">JOB-Port</h2>
+                    <p class="tagline">Search your desired jobs.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-column">
+                        <h3>Project</h3>
+                        <ul>
+                            <li><a href="#">Changelog</a></li>
+                            <li><a href="#">Status</a></li>
+                            <li><a href="#">License</a></li>
+                            <li><a href="#">All versions</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-column">
+                        <h3>Community</h3>
+                        <ul>
+                            <li><a href="#">GitHub</a></li>
+                            <li><a href="#">Issues</a></li>
+                            <li><a href="#">Twitter</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-column">
+                        <h3>Help</h3>
+                        <ul>
+                            <li><a href="#">Support</a></li>
+                            <li><a href="#">Troubleshooting</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-column">
+                        <h3>Others</h3>
+                        <ul>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">License</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="social-icons">
+                    <a href="#" class="social-link facebook">
+                        <img src="{% static 'images/google.png' %}">
+                    </a>
+                    <a href="#" class="social-link google">
+                        <img src="{% static 'images/instagram.png' %}"></a>
+                    <a href="#" class="social-link twitter">
+                        <img src="{% static 'images/linkedin.png' %}"></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
+
+
+
+
+    <script src="{% static 'js/base.js' %}"></script>
+</body>
+
+</html>
+
+<!-- {% comment %} <img src="{% static 'images/google.png' %}" alt="Description" width="300" height="300" class="my-image">
+{% endcomment %} -->

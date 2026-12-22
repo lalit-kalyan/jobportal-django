@@ -1,0 +1,166 @@
+{% extends 'home/base.html' %}
+{% load static %}
+{% block extraCss %}
+<link rel="stylesheet" href="{% static 'css/profile_detail.css' %}"> 
+{% endblock %}
+{% block title %} job-list {% endblock %}
+
+{% block content %}
+<div class="profile-hero">
+    <div class="obj-width">
+        {% if profile.profile_picture %}
+            <img src="{{ profile.profile_picture.url }}" alt="{{ user.email|default:user.username }}'s Profile Picture">  <!-- Email for alt -->
+        {% else %}
+            <div style="width: 150px; height: 150px; background: var(--white); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 4rem; margin: 0 auto 1rem;">
+                👤
+            </div>
+        {% endif %}
+        <h1>{{ user.email|default:user.name }}</h1>  <!-- Display email if no username -->
+        <p class="role-badge">{{ profile.get_role_display }}</p>
+        <p>{{ profile.bio|default:"No bio available."|truncatewords:20 }}</p>
+        {% if is_owner %}
+            <a href="{% url 'profile_edit' %}" class="btn" style="background: var(--white); color: var(--primary); padding: 0.75rem 1.5rem; border-radius: 25px; text-decoration: none; font-weight: 500; margin-top: 1rem; display: inline-block;">
+                Edit Profile
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="obj-width sec-space">
+    <div class="profile-card">
+        <h3>Basic Information</h3>
+        <div class="profile-info">
+            <div class="info-item">
+                <strong>Location</strong>
+                <p>{{ profile.location|default:"Not specified" }}</p>
+            </div>
+            <div class="info-item">
+                <strong>Phone</strong>
+                <p>{{ profile.phone_number|default:"Not specified" }}</p>
+            </div>
+            <div class="info-item">
+                <strong>Skills</strong>
+                <p>{{ profile.skills|default:"Not specified" }}</p>
+            </div>
+            <div class="info-item">
+                <strong>Portfolio Link</strong>
+                <p>{{ profile.portfolio_link|default:"Not specified" }}</p>
+            </div>
+
+            {% if profile.role == 'employer' %}
+                <div class="info-item">
+                    <strong>Company</strong>
+                    <p>{{ profile.company_name|default:"Not specified" }}</p>
+                </div>
+                <div class="info-item">
+                    <strong>Website</strong>
+                    <p>
+                        {% if profile.company_website %}
+                            <a href="{{ profile.company_website }}" target="_blank">{{ profile.company_website }}</a>
+                        {% else %}
+                            Not specified
+                        {% endif %}
+                    </p>
+                </div>
+                <div class="info-item">
+                    <strong>Industry</strong>
+                    <p>{{ profile.industry|default:"Not specified" }}</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if profile.role == 'employer' %}
+
+        <div class="profile-card">
+            <h3>Company Details</h3>
+            <p><strong>Company Name:</strong> {{ profile.company_name|default:"Not specified" }}</p>
+            <p><strong>Company Website:</strong> 
+                {% if profile.company_website %}
+                    <a href="{{ profile.company_website }}" target="_blank" style="color: var(--teal-green);">{{ profile.company_website }}</a>
+                {% else %}
+                    Not specified
+                {% endif %}
+            </p>
+            <p><strong>Industry:</strong> {{ profile.industry|default:"Not specified" }}</p>
+            <p><strong>Bio:</strong> {{ profile.bio|default:"No company bio available." }}</p>
+            {% if is_owner %}
+                <a href="{% url 'profile_edit' %}" class="btn" style="background: var(--orange); color: var(--white); padding: 0.5rem 1rem; border-radius: 5px; text-decoration: none; font-weight: 500;">
+                    Update Company Info
+                </a>
+            {% endif %}
+        </div>
+        
+    {% else %}
+    
+    {% if user.is_authenticated %}
+        
+        {% if  is_owner %}
+            
+        
+            
+    <!-- Applicant or Freelancer: Show Jobs Applied -->
+        <div class="profile-card">
+            <h3>Your Activity</h3>
+            <div style="text-align: center; margin: 2rem 0;">
+                <div class="jobs-applied">Jobs Applied: {{ jobs_applied }}</div>
+                {% if jobs_applied > 0 %}
+                    <p style="color: var(--gray-text); margin-top: 0.5rem;">You've applied to {{ jobs_applied }} job{{ jobs_applied|pluralize }}. Keep going!</p>
+                {% else %}
+                    <p style="color: var(--gray-text); margin-top: 0.5rem;">No applications yet. Start applying to jobs!</p>
+                    <a href="{% url 'job_list' %}" class="btn" style="background: var(--teal-green); color: var(--white); padding: 0.75rem 1.5rem; border-radius: 25px; text-decoration: none; font-weight: 500; display: inline-block; margin-top: 1rem;">
+                        Browse Jobs
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+        {% endif %}
+        
+        {% if profile.role == 'freelancer' %}
+            <div class="profile-card">
+                <h3>Freelancer Details</h3>
+                <div class="profile-info">
+                    <div class="info-item">
+                        <strong>Skills</strong>
+                        <p>{{ profile.skills|default:"No skills listed"|truncatewords:10 }}</p>
+                    </div>
+                    <div class="info-item">
+                        <strong>Experience</strong>
+                        <p>{{ profile.experience_years|default:"0" }} years</p>
+                    </div>
+                    <div class="info-item">
+                        <strong>Portfolio</strong>
+                        <p>
+                            {% if profile.portfolio_link %}
+                                <a href="{{ profile.portfolio_link }}" target="_blank" style="color: var(--teal-green);">View Portfolio</a>
+                            {% else %}
+                                Not specified
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+                {% if is_owner %}
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem;">
+                        {% if profile.freelancer_profile %}
+                            <a href="{% url 'freelancer_detail' profile.freelancer_profile.pk %}" class="btn" style="background: var(--primary); color: var(--white); padding: 0.5rem 1rem; border-radius: 5px; text-decoration: none; font-weight: 500;">
+                                View Freelancer Profile
+                            </a>
+                        {% endif %}
+                        <a href="{% url 'freelancer_profile_edit' %}" class="btn" style="background: var(--teal-green); color: var(--white); padding: 0.5rem 1rem; border-radius: 5px; text-decoration: none; font-weight: 500;">
+                            {% if profile.freelancer_profile %}Edit Freelancer Profile{% else %}Create Freelancer Profile{% endif %}
+                        </a>
+                        <a href="{% url 'profile_edit' %}" class="btn" style="background: var(--orange); color: var(--white); padding: 0.5rem 1rem; border-radius: 5px; text-decoration: none; font-weight: 500;">
+                            Update Basic Info
+                        </a>
+                    </div>
+                {% elif profile.freelancer_profile %}
+                    <a href="{% url 'freelancer_detail' profile.freelancer_profile.pk %}" class="btn" style="background: var(--primary); color: var(--white); padding: 0.5rem 1rem; border-radius: 5px; text-decoration: none; font-weight: 500; display: inline-block; margin-top: 1rem;">
+                        View Freelancer Profile
+                    </a>
+                {% endif %}
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

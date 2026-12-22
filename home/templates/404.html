@@ -1,0 +1,143 @@
+{% extends "home/base.html" %}
+{% load static %}
+
+{% block title %}404 - Page Not Found | JOB-Port{% endblock %}
+
+{% block extraCss %}
+<style>
+    .error-page {
+        min-height: calc(100vh - 180px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8rem 1.5rem 4rem;
+        background-color: var(--light-gray);
+        text-align: center;
+    }
+
+    .error-card {
+        background: var(--white);
+        border: 1px solid var(--border-gray);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(31, 74, 64, 0.08);
+        max-width: 560px;
+        width: 100%;
+        padding: 3rem 2rem;
+    }
+
+    .error-code {
+        font-size: 6rem;
+        font-weight: 800;
+        line-height: 1;
+        color: var(--primary);
+        margin-bottom: 0.75rem;
+        letter-spacing: 2px;
+    }
+
+    .error-icon {
+        font-size: 3rem;
+        color: var(--teal-green);
+        margin-bottom: 0.5rem;
+    }
+
+    .error-title {
+        font-size: 1.75rem;
+        font-weight: 600;
+        line-height: 1.3;
+        color: #1f2933;
+        margin-bottom: 0.75rem;
+    }
+
+    .error-message {
+        color: var(--gray-text);
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+    }
+
+    .error-path {
+        display: inline-block;
+        background: #eef4f2;
+        color: var(--primary);
+        padding: 0.25rem 0.65rem;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        word-break: break-all;
+        margin-bottom: 2rem;
+    }
+
+    .error-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .error-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+    }
+
+    .error-btn-primary {
+        background-color: var(--primary);
+        color: var(--white);
+        border: 1px solid var(--primary);
+    }
+
+    .error-btn-primary:hover {
+        background-color: var(--teal-green);
+        border-color: var(--teal-green);
+    }
+
+    .error-btn-secondary {
+        background-color: var(--white);
+        color: var(--primary);
+        border: 1px solid var(--primary);
+    }
+
+    .error-btn-secondary:hover {
+        background-color: #eef4f2;
+    }
+
+    @media (max-width: 480px) {
+        .error-code {
+            font-size: 4.5rem;
+        }
+
+        .error-card {
+            padding: 2.25rem 1.25rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="error-page">
+    <div class="error-card">
+        <div class="error-icon">
+            <i class="bx bx-search-alt"></i>
+        </div>
+        <div class="error-code">404</div>
+        <h1 class="error-title">Page Not Found</h1>
+        <p class="error-message">
+            Sorry, the page you are looking for doesn't exist or may have been moved.
+        </p>
+        <div class="error-path">{{ missing_path|default:request.path }}</div>
+        <div class="error-actions">
+            <a href="{% url 'home' %}" class="error-btn error-btn-primary">
+                <i class="bx bx-home"></i> Back to Home
+            </a>
+            <a href="{% url 'job_list' %}" class="error-btn error-btn-secondary">
+                <i class="bx bx-briefcase"></i> Browse Jobs
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

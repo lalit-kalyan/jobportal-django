@@ -1,0 +1,53 @@
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block extraCss %}
+<link rel="stylesheet" href="{% static 'css/freelancer_profile.css' %}">
+{% endblock %}
+
+{% block title %}Edit Freelancer Profile | JOB-Port{% endblock %}
+
+{% block content %}
+<section class="fp-wrapper">
+    <div class="fp-container">
+        <div class="fp-form-card">
+            <div class="fp-form-header">
+                <h1>Freelancer Profile</h1>
+                <p>Connected with your user profile: <strong>{{ profile.user.name|default:profile.user.email }}</strong></p>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="fp-error" style="margin-bottom: 1rem;">{{ form.non_field_errors }}</div>
+                {% endif %}
+
+                <div class="fp-form-grid">
+                    {% for field in form %}
+                        <div class="fp-field {% if field.name == 'headline' or field.name == 'certifications' %}fp-field-full{% endif %}">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.help_text %}
+                                <small class="fp-help">{{ field.help_text }}</small>
+                            {% endif %}
+                            {% if field.errors %}
+                                <span class="fp-error">{{ field.errors|join:", " }}</span>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="fp-form-actions">
+                    <button type="submit" class="fp-btn fp-btn-primary">
+                        <i class="bx bx-save"></i> Save Freelancer Profile
+                    </button>
+                    <a href="{% url 'freelancer_detail' freelancer.pk %}" class="fp-btn fp-btn-secondary">
+                        View Profile
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

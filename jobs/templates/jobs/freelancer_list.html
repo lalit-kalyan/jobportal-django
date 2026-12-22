@@ -1,0 +1,145 @@
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block extraCss %}
+<link rel="stylesheet" href="{% static 'css/freelancer_profile.css' %}">
+{% endblock %}
+
+{% block title %}Find Freelancers | JOB-Port{% endblock %}
+
+{% block content %}
+<section class="fp-wrapper">
+    <div class="fp-container">
+        <!-- Directory Hero & Search Bar -->
+        <div class="fl-hero">
+            <h1 class="fl-title">Find Top Freelancers</h1>
+            <p class="fl-subtitle">Search skilled professionals by name, role, skill, or location.</p>
+
+            <form method="GET" action="{% url 'freelancer_list' %}" class="fl-search-form">
+                <div class="fl-search-input-wrap">
+                    <i class="bx bx-search"></i>
+                    <input
+                        type="text"
+                        name="q"
+                        value="{{ search_query }}"
+                        placeholder="Search by name, skill (e.g., Django, Figma), or city..."
+                        class="fl-search-input"
+                    >
+                </div>
+
+                <select name="availability" class="fl-search-select" aria-label="Availability">
+                    <option value="">All Availability</option>
+                    {% for value, label in availability_choices %}
+                        <option value="{{ value }}" {% if selected_availability == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit" class="fl-search-btn">
+                    <i class="bx bx-search-alt"></i> Search
+                </button>
+            </form>
+        </div>
+
+        <!-- Results Bar -->
+        <div class="fl-results-bar">
+            <p class="fl-results-count">
+                Showing <strong>{{ total_results }}</strong> freelancer{{ total_results|pluralize }}
+                {% if search_query %}for "<strong>{{ search_query }}</strong>"{% endif %}
+            </p>
+            {% if search_query or selected_availability %}
+                <a href="{% url 'freelancer_list' %}" class="fl-clear-link">
+                    <i class="bx bx-x"></i> Clear Filters
+                </a>
+            {% endif %}
+        </div>
+
+        <!-- Freelancers Grid -->
+        <div class="fl-grid">
+            {% for freelancer in freelancers %}
+                <article class="fl-card">
+                    <div class="fl-card-top">
+                        <div class="fl-avatar-wrap">
+                            {% if freelancer.profile.profile_picture %}
+                                <img src="{{ freelancer.profile.profile_picture.url }}" alt="{{ freelancer.display_name }}" class="fl-avatar">
+                            {% else %}
+                                <div class="fl-avatar fl-avatar-fallback">
+                                    {{ freelancer.display_name|slice:":1"|upper }}
+                                </div>
+                            {% endif %}
+                            <span class="fl-rating-badge">
+                                <i class="bx bxs-star"></i> {{ freelancer.rating }}
+                            </span>
+                        </div>
+
+                        <div class="fl-card-head">
+                            <div class="fl-name-row">
+                                <h2 class="fl-name">{{ freelancer.display_name }}</h2>
+                                {% if freelancer.profile.is_verified %}
+                                    <i class="bx bxs-badge-check fl-verified-icon" title="Verified Freelancer"></i>
+                                {% endif %}
+                            </div>
+                            <p class="fl-headline">{{ freelancer.headline|default:"Freelancer on JOB-Port" }}</p>
+                            <span class="fp-status fp-status-{{ freelancer.availability }}">
+                                <i class="bx bx-circle"></i> {{ freelancer.get_availability_display }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="fl-meta">
+                        {% if freelancer.profile.location %}
+                            <span><i class="bx bx-map"></i> {{ freelancer.profile.location }}</span>
+                        {% endif %}
+                        <span><i class="bx bx-check-circle"></i> {{ freelancer.completed_projects }} project{{ freelancer.completed_projects|pluralize }}</span>
+                    </div>
+
+                    {% if freelancer.get_skills_list %}
+                        <div class="fp-skills">
+                            {% for skill in freelancer.get_skills_list|slice:":4" %}
+                                <span class="fp-skill-tag">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <div class="fl-card-footer">
+                        <div class="fl-rate">
+                            <span class="fl-rate-label">Hourly Rate</span>
+                            <span class="fl-rate-value">
+                                {% if freelancer.hourly_rate %}${{ freelancer.hourly_rate }}/hr{% else %}Negotiable{% endif %}
+                            </span>
+                        </div>
+                        <a href="{% url 'freelancer_detail' freelancer.pk %}" class="fp-btn fp-btn-primary">
+                            View Profile <i class="bx bx-right-arrow-alt"></i>
+                        </a>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="fl-empty">
+                    <i class="bx bx-user-x"></i>
+                    <h3>No freelancers found</h3>
+                    <p>Try searching with a different name, skill, or location.</p>
+                    <a href="{% url 'freelancer_list' %}" class="fp-btn fp-btn-primary">Show All Freelancers</a>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if is_paginated %}
+            <div class="fl-pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?{% if search_query %}q={{ search_query|urlencode }}&{% endif %}{% if selected_availability %}availability={{ selected_availability|urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}" class="fp-btn fp-btn-secondary">
+                        <i class="bx bx-chevron-left"></i> Previous
+                    </a>
+                {% endif %}
+                <span class="fl-page-info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                {% if page_obj.has_next %}
+                    <a href="?{% if search_query %}q={{ search_query|urlencode }}&{% endif %}{% if selected_availability %}availability={{ selected_availability|urlencode }}&{% endif %}page={{ page_obj.next_page_number }}" class="fp-btn fp-btn-secondary">
+                        Next <i class="bx bx-chevron-right"></i>
+                    </a>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

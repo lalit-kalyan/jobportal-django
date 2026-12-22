@@ -1,0 +1,335 @@
+/* Subtle Background Pattern */
+.edit_profile_container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(119, 198, 169, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(119, 255, 164, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Main Container - Full Screen */
+.edit_profile_container {
+    position: relative;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    margin-top: 6rem;
+}
+
+/* Form Wrapper - Glassmorphism Card */
+.profile-form-wrapper {
+    
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.25),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+    padding: 30px 70px;
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    overflow-y: auto;
+    position: relative;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+.form-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+
+.form-header h2 {
+    color: var(--primary);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.form-header p {
+    color: #719677;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+/* Form Sections - Left/Right Split */
+.form-sections {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.left-section,
+.right-section {
+    flex: 1;
+}
+
+.section-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #4a5568;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 30px;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.form-group[style*="display: none"] {
+    opacity: 0 !important;
+    transform: translateY(10px) !important;
+}
+
+.form-group > label {
+    display: flex;
+    align-items: center;
+    color: #2d2d2d;
+    font-weight: 500;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.label-icon {
+    margin-right: 8px;
+    font-size: 1.1rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+select,
+textarea {
+    width: 100%;
+    padding: 15px 18px;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: linear-gradient(145deg, #ffffff, #f7fafc);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="url"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 
+        0 0 0 4px rgba(102, 126, 234, 0.1),
+        inset 0 1px 2px rgba(0, 0, 0, 0.05);
+    background: white;
+    transform: translateY(-1px);
+}
+
+select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+    background-size: 16px;
+    padding-right: 40px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Error and Help Text */
+.error-message {
+    color: #e53e3e;
+    font-size: 0.875rem;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.error-message::before {
+    content: '⚠️';
+    margin-right: 5px;
+}
+
+.help-text {
+    color: #a0aec0;
+    font-size: 0.875rem;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+/* Non-Field Errors */
+.error-alert {
+    background: linear-gradient(135deg, #fed7d7, #feb2b2);
+    border: 1px solid #fc8181;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 25px;
+    color: #742a2a;
+    display: flex;
+    align-items: center;
+}
+
+.error-alert::before {
+    content: '❌';
+    font-size: 1.2rem;
+    margin-right: 10px;
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 16px 35px;
+    border: none;
+    border-radius: 16px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    min-width: 160px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #266336 100%);
+    color: white;
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(50, 128, 68, 0.4);
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-primary:hover::after {
+    left: 100%;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #299a51;
+    border: 2px solid #4bb28a;
+    font-weight: 500;
+}
+
+.btn-secondary:hover {
+    background: #37874f;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .edit_profile_container {
+        padding: 15px;
+        height: 100vh;
+    }
+    
+    .profile-form-wrapper {
+        padding: 30px 25px;
+        border-radius: 20px;
+        margin: 10px;
+    }
+    
+    .form-sections {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .form-header h2 {
+        font-size: 2.2rem;
+    }
+    
+    .header-icon {
+        font-size: 3rem;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+}
+
+/* Scrollbar Styling for Modern Look */
+.profile-form-wrapper::-webkit-scrollbar {
+    width: 8px;
+}
+
+.profile-form-wrapper::-webkit-scrollbar-track {
+    background: rgba(226, 232, 240, 0.5);
+    border-radius: 10px;
+}
+
+.profile-form-wrapper::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 10px;
+}
+
+.profile-form-wrapper::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #5a67d8, #6b46c1);
+}
+
+    
+    
+    

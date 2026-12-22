@@ -1,0 +1,75 @@
+{% extends 'home/base.html' %} {% load static %} {% block extraCss %}
+<link rel="stylesheet" href="{% static 'css/job_detail.css' %}" />
+{% endblock %} {% block title %} job-Details {% endblock %} {% block content %}
+
+<div class="job-detail-container">
+    <!-- Top Section: Job Details -->
+    <div class="top-section">
+        <h1 class="job-title">{{job.title}}</h1>
+        <div class="job-meta">
+            <div><strong>Company:</strong> {{job.company.name}}</div>
+            <div><strong>Location:</strong>{{job.location}}</div>
+            <div><strong>Posted:</strong> {{job.posted_date}}</div>
+            <div><strong>Salary:</strong> {{job.salary}}</div>
+        </div>
+    </div>
+
+    <!-- Middle Bar: Job Type and Buttons -->
+    <div class="middle-bar">
+        <div class="job-type">{{job.job_type}}</div>
+
+        {% if user.is_authenticated %}
+        <div class="buttons-section">
+            <!-- Assuming logged out - show login/register -->
+            <a href="{% url 'apply_to_job' pk=job.id %}" class="btn btn-login">Apply</a>
+        </div>
+        {% else %}
+        <div class="buttons-section">
+            <p>to apply for job please login</p>
+            <!-- Assuming logged out - show login/register -->
+            <a href="#" class="btn btn-login">Login</a>
+            <a href="#" class="btn btn-register">Register</a>
+            <!-- For logged in, show apply: <a href="#" class="btn btn-apply">Apply Now</a> -->
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Bottom Section: Description, Education, etc. -->
+    <div class="bottom-section">
+        <h3>Job Description</h3>
+        <p class="job-description">
+            {{job.description}}
+        </p>
+
+        <div class="detail-grid">
+            <div class="detail-item">
+                <h3>Requirements</h3>
+                <ul>
+                    {{job.requirement}}
+                </ul>
+            </div>
+            <div class="detail-item">
+                <h3>Education</h3>
+                <p>
+                    {{job.education}}
+                </p>
+            </div>
+            <div class="detail-item">
+                <h3>Type of Job</h3>
+                <p>
+                    {{job.type_of_job}}
+                </p>
+            </div>
+            <div class="detail-item">
+                <h3>Skills</h3>
+                <ul>
+                    <li>Problem-solving</li>
+                    <li>Team collaboration</li>
+                    <li>Agile methodologies</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="auth-main-container">
+    <div class="auth-container">
+        <h2>Login</h2>
+
+        <!-- Display Messages -->
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <!-- FORM -->
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                {{ form.username.label_tag }}
+                {{ form.username }}
+                {% if form.username.errors %}
+                <div class="error-messages">
+                    {% for error in form.username.errors %}
+                    <span class="error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.password.label_tag }}
+                {{ form.password }}
+                {% if form.password.errors %}
+                <div class="error-messages">
+                    {% for error in form.confirm_password.errors %}
+                    <span class="error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="auth-btn">Login</button>
+        </form>
+
+        <p>don't have an account? <a href="{% url 'register' %}">Register</a></p>
+        <!-- Google Button -->
+        <a href="https://accounts.google.com/signin" class="social-btn google-btn">
+            
+            <img class="icon" src="{% static 'images/google.png' %}" alt="">
+            Google Login
+        </a>
+
+        <a href="https://github.com/login" class="social-btn github-btn">
+            <img class="icon" src="{% static 'images/linkedin.png' %}" alt="">
+            linkedin Login
+        </a>
+
+
+    </div>
+
+</div>
+{% endblock %}
+{% block footer%}
+{% endblock %}

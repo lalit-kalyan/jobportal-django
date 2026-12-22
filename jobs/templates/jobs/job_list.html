@@ -1,0 +1,86 @@
+{% extends 'home/base.html' %}
+{% load static %}
+{% block extraCss %}
+<link rel="stylesheet" href="{% static 'css/job_list.css' %}">
+{% endblock %}
+{% block title %} job-list {% endblock %}
+
+{% block content %}
+
+<div class="list_container">
+    <!-- left -->
+    <div class="left_filter">
+        <h2>Filter Jobs</h2>
+        <hr>
+        <hr>
+        <form method="GET" action="" class="filter">
+            <label for="location">Location:</label>
+            <input type="text" id="location" name="location" value="{{ current_location }}"
+                placeholder="e.g., Delhi, Mumbai">
+
+
+            <!-- JOB TYPE: Select Multiple Dropdown -->
+            <label for="job_type">Job Type (Multiple Select):</label>
+            <div class="checkbox-group">
+                <select name="job_type" multiple size="6" style="width: 200px; height: 120px;">
+                    {% for value, label in job_choices %}
+                    <option value="{{ value }}" {% if value in selected_job_types %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                    {% endfor %}
+                </select>
+                <small>Hold Ctrl (Windows) or Cmd (Mac) to select multiple.</small>
+            </div>
+
+            <label for="company">Company:</label>
+            <input type="text" id="company" name="company" placeholder="Enter company name">
+
+            <button type="submit">Apply Filters</button>
+            <a href="{% url 'job_list' %}" class="reset-btn">Remove All Filters</a>
+
+        </form>
+    </div>
+
+    <!-- center -->
+    <div class="center_jobs">
+        <div class="search-container">
+            <form method="GET" action="">
+                <input type="text" name="title" value="{{current_title}}" placeholder="e.g., Developer"
+                    class="job_search_bar">
+                <button type="submit" class="search-button" place>Search</button>
+            </form>
+        </div>
+        <div class="job-listings">
+            {% for job in jobs %}
+            <div class="job-card">
+                <span class="job-initial">{{ job.title|slice:":1"|upper }}</span>
+                <h2>{{ job.title }}</h2>
+                <div class="card-info">
+                    <div class="info-left">
+                        <p><strong>Company:</strong> {{ job.company.name }}</p>
+                        <p><strong>Type:</strong> {{ job.job_type }}</p>
+                    </div>
+                    <div class="info-right">
+                        <p><strong>Location:</strong> {{ job.location }}</p>
+                        <p><strong>Posted on:</strong> {{ job.posted_date }}</p>
+                    </div>
+                </div>
+                <p class="list-disc" ><strong>Job Description:</strong> {{ job.description }}</p>
+                <a href="{% url 'job_detail' job.id %}">View Details</a>
+            </div>
+            {% empty %}
+            <p>No job listings available at the moment.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- right -->
+    <div class="right_adds">
+        <h2>Advertisements</h2>
+        <p>Your ad could be here!</p>
+    </div>
+</div>
+
+
+{% endblock %}
+                    

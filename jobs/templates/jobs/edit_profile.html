@@ -1,0 +1,278 @@
+{% extends 'home/base.html' %}
+{% load static %}
+{% block extraCss %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/edit_profile.css' %}">
+{% endblock %}
+{% block title %}Complete Your Profile{% endblock %}
+
+{% block content %}
+<div class="edit_profile_container">
+    <div class="profile-form-wrapper">
+
+        <div class="form-header">
+            <h2>Complete Your Profile</h2>
+            <p>Select your role to get started on the job board!</p>
+        </div>
+        
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <!-- Form Sections: Left and Right -->
+            <div class="form-sections">
+                <!-- Left Section: Basic Fields -->
+                <div class="left-section">
+                    <div class="section-title">Basic Information</div>
+                    <!-- Role Field -->
+                    <div class="form-group">
+                        <label for="{{ form.role.id_for_label }}" class="form-label">
+                            
+                            {% if form.role.label %}{{ form.role.label }}{% else %}Role{% endif %}
+                        </label>
+                        {{ form.role }}
+                        {% if form.role.errors %}
+                            <div class="error-message">
+                                {% for error in form.role.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        {% if form.role.help_text %}
+                            <div class="help-text">{{ form.role.help_text }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Bio Field -->
+                    <div class="form-group">
+                        <label for="{{ form.bio.id_for_label }}" class="form-label">
+                            
+                            {% if form.bio.label %}{{ form.bio.label }}{% else %}Bio{% endif %}
+                        </label>
+                        {{ form.bio }}
+                        {% if form.bio.errors %}
+                            <div class="error-message">
+                                {% for error in form.bio.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        {% if form.bio.help_text %}
+                            <div class="help-text">{{ form.bio.help_text }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Location Field -->
+                    <div class="form-group">
+                        <label for="{{ form.location.id_for_label }}" class="form-label">
+                            
+                            {% if form.location.label %}{{ form.location.label }}{% else %}Location{% endif %}
+                        </label>
+                        {{ form.location }}
+                        {% if form.location.errors %}
+                            <div class="error-message">
+                                {% for error in form.location.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        {% if form.location.help_text %}
+                            <div class="help-text">{{ form.location.help_text }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Phone Number Field -->
+                    <div class="form-group">
+                        <label for="{{ form.phone_number.id_for_label }}" class="form-label">
+                            {% if form.phone_number.label %}{{ form.phone_number.label }}{% else %}Phone Number{% endif %}
+                        </label>
+                        {{ form.phone_number }}
+                        {% if form.phone_number.errors %}
+                            <div class="error-message">
+                                {% for error in form.phone_number.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        {% if form.phone_number.help_text %}
+                            <div class="help-text">{{ form.phone_number.help_text }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Right Section: Role-Specific Fields -->
+                <div class="right-section">
+                    <div class="section-title">Role Details</div>
+                    <!-- Skills Field (Hidden initially) -->
+                    <div class="form-group" id="id_skills-group" style="display: none;">
+                        <label for="{{ form.skills.id_for_label }}" class="form-label">
+                        Skills
+                        </label>
+                        {{ form.skills }}
+                        {% if form.skills.errors %}
+                            <div class="error-message">
+                                {% for error in form.skills.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        {% if form.skills.help_text %}
+                            <div class="help-text">{{ form.skills.help_text }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Experience Years Field (Hidden initially) -->
+                    <div class="form-group" id="id_experience_years-group" style="display: none;">
+                        <label for="{{ form.experience_years.id_for_label }}" class="form-label">
+                            
+                            {% if form.experience_years.label %}{{ form.experience_years.label }}{% else %}Experience (Years){% endif %}
+                        </label>
+                        {{ form.experience_years }}
+                        {% if form.experience_years.errors %}
+                            <div class="error-message">
+                                {% for error in form.experience_years.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        {% if form.experience_years.help_text %}
+                            <div class="help-text">{{ form.experience_years.help_text }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Portfolio Link Field (Hidden initially) -->
+                    <div class="form-group" id="id_portfolio_link-group" style="display: none;">
+                        <label for="{{ form.portfolio_link.id_for_label }}" class="form-label">
+                            
+                            {% if form.portfolio_link.label %}{{ form.portfolio_link.label }}{% else %}Portfolio Link{% endif %}
+                        </label>
+                        {{ form.portfolio_link }}
+                        {% if form.portfolio_link.errors %}
+                            <div class="error-message">
+                                {% for error in form.portfolio_link.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        {% if form.portfolio_link.help_text %}
+                            <div class="help-text">{{ form.portfolio_link.help_text }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Company Name Field (Hidden initially) -->
+                    <div class="form-group" id="id_company_name-group" style="display: none;">
+                        <label for="{{ form.company_name.id_for_label }}" class="form-label">
+                            <span class="label-icon">🏢</span>
+                            {% if form.company_name.label %}{{ form.company_name.label }}{% else %}Company Name{% endif %}
+                        </label>
+                        {{ form.company_name }}
+                        {% if form.company_name.errors %}
+                            <div class="error-message">
+                                {% for error in form.company_name.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        {% if form.company_name.help_text %}
+                            <div class="help-text">{{ form.company_name.help_text }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Company Website Field (Hidden initially) -->
+                    <div class="form-group" id="id_company_website-group" style="display: none;">
+                        <label for="{{ form.company_website.id_for_label }}" class="form-label">
+                            <span class="label-icon">🌐</span>
+                            {% if form.company_website.label %}{{ form.company_website.label }}{% else %}Company Website{% endif %}
+                        </label>
+                        {{ form.company_website }}
+                        {% if form.company_website.errors %}
+                            <div class="error-message">
+                                {% for error in form.company_website.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        {% if form.company_website.help_text %}
+                            <div class="help-text">{{ form.company_website.help_text }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Industry Field (Hidden initially) -->
+                    <div class="form-group" id="id_industry-group" style="display: none;">
+                        <label for="{{ form.industry.id_for_label }}" class="form-label">
+                            <span class="label-icon">🏭</span>
+                            {% if form.industry.label %}{{ form.industry.label }}{% else %}Industry{% endif %}
+                        </label>
+                        {{ form.industry }}
+                        {% if form.industry.errors %}
+                            <div class="error-message">
+                                {% for error in form.industry.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        {% if form.industry.help_text %}
+                            <div class="help-text">{{ form.industry.help_text }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Non-Field Errors -->
+            {% if form.non_field_errors %}
+                <div class="error-alert">
+                    {% for error in form.non_field_errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            <!-- Submit Button and Skip Link -->
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Create Profile</button>
+                <a href="#" class="btn-secondary">Skip for Now</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Role-based JavaScript -->
+<script>
+    document.getElementById('id_role').addEventListener('change', function() {
+        const role = this.value;
+        const employerFields = ['id_company_name-group','id_company_name', 'id_company_website-group', 'id_company_website' ,'id_industry-group' ,'id_industry' ];
+        const freelancerFields = ['id_skills-group','id_skills', 'id_experience_years-group','id_experience_years', 'id_portfolio_link-group' ,  'id_portfolio_link'];
+        
+        // Hide all role-specific
+        [...employerFields, ...freelancerFields].forEach(id => {
+            const group = document.getElementById(id);
+            if (group) group.style.display = 'none';
+
+        });
+        
+        if (role === 'employer') {
+            employerFields.forEach(id => {
+                const group = document.getElementById(id);
+                if (group.type == 'hidden'){
+                    group.type = "text";
+                }
+                if (group) group.style.display = 'block';
+
+            });
+        } else if (role === 'freelancer' || role === 'applicant') {
+            freelancerFields.forEach(id => {
+                const group = document.getElementById(id);
+                if (group.type == 'hidden'){
+                    group.type = "text";
+                }
+                if (group) group.style.display = 'block';
+            });
+        }
+    });
+</script>
+
+{% endblock %}
+
+{% block footer %}
+{% endblock %}
